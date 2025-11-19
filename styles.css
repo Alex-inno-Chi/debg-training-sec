@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* баг: hover-зона перекрывает клики на кнопке */
+.header {
+  position: relative;
+  padding: 20px;
+  background: #f1f1f1;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  background: transparent;
+  z-index: 3; /* перекрывает кнопку */
+}
+
+.title {
+  margin: 0;
+}
+
+/* баг: layout ломается при ширине 900-1100px */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  padding: 20px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* баг: в тёмной теме текст исчезает */
+.dark body {
+  background: #222;
+  color: #222; /* должно быть #fff */
+}

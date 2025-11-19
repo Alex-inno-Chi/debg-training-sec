@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Debug Trainer — Security Lab</title>
+  <link rel="stylesheet" href="security.css">
+  <script src="security.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Security Training Page</h1>
+    <a href="../index.html">← назад</a>
+  </header>
+
+  <main>
+    <section class="block">
+      <h2>Reflected XSS</h2>
+      <p>Параметр user из URL:</p>
+      <div id="reflected"></div>
+    </section>
+
+    <section class="block">
+      <h2>Stored XSS</h2>
+      <input id="commentInput" placeholder="Оставь комментарий">
+      <button id="addComment">Добавить</button>
+      <ul id="comments"></ul>
+    </section>
+
+    <section class="block">
+      <h2>DOM-based XSS</h2>
+      <button id="dangerousButton">Выполнить код</button>
+    </section>
+
+    <section class="block">
+      <h2>Open Redirect</h2>
+      <a id="loginLink">Перейти к логину</a>
+    </section>
+
+    <section class="block">
+      <h2>CSS Injection</h2>
+      <input id="cssVar" placeholder="Введи цвет">
+      <button id="applyCss">Применить</button>
+    </section>
+  </main>
+</body>
+</html>

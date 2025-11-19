@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Debug Trainer — Advanced Bugs</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="advanced.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Advanced Bug Page</h1>
+    <a href="../index.html">← назад</a>
+  </header>
+
+  <main class="container">
+    <!-- Секция фильтров -->
+    <section class="card">
+      <h2>Фильтрация товаров</h2>
+      <!-- баг: фильтр зависает при вводе, создаёт лишние запросы -->
+      <input id="filterInput" placeholder="Фильтр...">
+      <p id="filterInfo"></p>
+    </section>
+
+    <!-- Список с виртуальным скроллом (с багами) -->
+    <section class="card">
+      <h2>Каталог</h2>
+      <div id="virtualScroll" class="scroll-box">
+        <ul id="itemList"></ul>
+      </div>
+    </section>
+
+    <!-- Секция загрузки статистики с race-condition -->
+    <section class="card">
+      <h2>Статистика</h2>
+      <button id="loadStats">Загрузить статистику</button>
+      <p id="statsOutput">Нажми кнопку</p>
+    </section>
+  </main>
+</body>
+</html>

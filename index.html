@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debug Trainer — Buggy App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="title">Buggy Product Dashboard</h1>
+    <button id="themeToggle">Темная тема</button>
+  </header>
+
+  <main class="container">
+    <section class="card" id="statsCard">
+      <h2>Статистика</h2>
+      <p id="stats">Загрузка...</p>
+    </section>
+
+    <section class="card" id="formCard">
+      <h2>Добавить товар</h2>
+
+      <!-- баг: атрибут name отсутствует -->
+      <form id="productForm">
+        <input type="text" id="productName" placeholder="Название товара" />
+        <input type="number" id="productPrice" placeholder="Цена" />
+
+        <!-- баг: неправильный type вызывает некорректную отправку -->
+        <button type="button" id="submitProduct">Добавить</button>
+      </form>
+
+      <p id="formMessage"></p>
+    </section>
+
+    <section class="card" id="listCard">
+      <h2>Товары</h2>
+      <ul id="productList"></ul>
+    </section>
+  </main>
+
+  <!-- баг: скрипт подключён до некоторых зависимостей -->
+  <script src="app.js"></script>
+</body>
+</html>
