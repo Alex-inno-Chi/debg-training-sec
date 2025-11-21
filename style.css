@@ -26,7 +26,7 @@ body {
   margin-left: 1rem;
 }
 
-/* Карусель */
+
 .carousel-section { margin: 4rem 0; }
 .carousel-section h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; }
 .carousel {
@@ -43,7 +43,7 @@ body {
 .slides {
   display: flex;
   transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
-  /* БАГ CSS №1: нет width → слайды накладываются друг на друга */
+  /*  */
 }
 .slide {
   min-width: 100%;
@@ -132,7 +132,7 @@ body {
   justify-content: space-between;
   align-items: center;
   transition: all 0.3s;
-  /* БАГ CSS №2: при наведении цвет меняется даже на выполненных задачах */
+  /* */
 }
 #todoList li:hover { background: rgba(255,255,255,0.25); }
 #todoList li.done {
@@ -150,7 +150,7 @@ body {
   font-size: 1.2rem;
 }
 
-/* Поздравление */
+
 .congrats {
   margin-top: 5rem;
   text-align: center;

@@ -1,7 +1,6 @@
-// ==== БАГ JS №1: Ошибка в URL API (добавлен лишний слеш и неверный размер) ====
-const API_URL = "https://api.unsplash.com/photos/random?client_id=INVALID_KEY&count=10&query=nature";
 
-// Или используем source.unsplash (но с багом в обработке)
+const API_URL = "https://api.unsplash.com/photos/random?client_dd=3xXcMhYwfZw0UEOEDA_lQ2W4lS0wW9jcqro3t6-yRcI&count=10&query=nature";
+
 const FALLBACK_URLS = Array(10).fill().map((_, i) => 
   `https://source.unsplash.com/random/1600x900/?${i % 2 === 0 ? 'landscape' : 'city'}`
 );
@@ -12,14 +11,14 @@ const dotsContainer = document.getElementById('dots');
 
 async function loadImages() {
   try {
-    // БАГ №1: запрос к unsplash с неверным ключом → всегда упадёт
+
     const res = await fetch(API_URL);
     const data = await res.json();
 
     data.forEach(photo => addSlide(photo.urls.regular));
   } catch (err) {
     console.log("API не работает, используем fallback");
-    // Здесь всё ок — fallback работает
+
     FALLBACK_URLS.forEach(url => addSlide(url));
   }
 }
@@ -37,7 +36,7 @@ function addSlide(url) {
 }
 
 function updateCarousel() {
-  // БАГ JS №2: При переходе transform рассчитывается неправильно (умножение на ширину слайда вместо %)
+
   slidesContainer.style.transform = `translateX(${-currentSlide * slidesContainer.firstElementChild.offsetWidth}px)`;
   
   document.querySelectorAll('.dot').forEach((dot, i) => {
@@ -87,11 +86,11 @@ function addTodo() {
 }
 
 function deleteTodo(btn) {
-  // БАГ JS №4: btn.parentNode иногда не li (если кликнуть быстро) → удаляется не тот элемент
-  const li = btn.parentElement;  // parentElement, а не parentNode → иногда null!
+  // 
+  const li = btn.parentElement; 
   li.remove();
   
-  // Проверка на победу
+  // win check
   if (todoList.children.length === 0 && slidesContainer.children.length > 0) {
     setTimeout(() => {
       document.getElementById('congrats').classList.add('show');
