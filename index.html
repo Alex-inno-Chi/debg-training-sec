@@ -1,45 +1,55 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <title>Debug Trainer — Buggy App</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DebugMaster — Тренировка отладки кода</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
   <header class="header">
-    <h1 class="title">Buggy Product Dashboard</h1>
-    <button id="themeToggle">Темная тема</button>
+    <div class="container">
+      <h1>DebugMaster <span class="badge">Level 2</span></h1>
+      <p>Найди и исправь все 7 багов. Удачи, разработчик!</p>
+    </div>
   </header>
 
   <main class="container">
-    <section class="card" id="statsCard">
-      <h2>Статистика</h2>
-      <p id="stats">Загрузка...</p>
+    <!-- Карусель -->
+    <section class="carousel-section">
+      <h2>Галерея вдохновения</h2>
+      <div class="carousel" id="carousel">
+        <button class="prev" aria-label="Предыдущий">❮</button>
+        <div class="slides-wrapper">
+          <div class="slides" id="slides"></div>
+        </div>
+        <button class="next" aria-label="Следующий">❯</button>
+        <div class="dots" id="dots"></div>
+      </div>
     </section>
 
-    <section class="card" id="formCard">
-      <h2>Добавить товар</h2>
-
-      <!-- баг: атрибут name отсутствует -->
-      <form id="productForm">
-        <input type="text" id="productName" placeholder="Название товара" />
-        <input type="number" id="productPrice" placeholder="Цена" />
-
-        <!-- баг: неправильный type вызывает некорректную отправку -->
-        <button type="button" id="submitProduct">Добавить</button>
-      </form>
-
-      <p id="formMessage"></p>
+    <!-- To-Do список -->
+    <section class="todo-section">
+      <h2>Мои задачи на сегодня</h2>
+      <div class="todo">
+        <div class="todo-input">
+          <input type="text" id="todoInput" placeholder="Что нужно сделать?">
+          <button id="addBtn">+ Добавить</button>
+        </div>
+        <ul id="todoList"></ul>
+      </div>
     </section>
 
-    <section class="card" id="listCard">
-      <h2>Товары</h2>
-      <ul id="productList"></ul>
-    </section>
+    <!-- Секретная подсказка (покажется только когда всё починишь) -->
+    <div class="congrats" id="congrats">
+      <h3>Поздравляю! Ты нашёл и починил все 7 багов!</h3>
+      <p>Ты настоящий мастер отладки</p>
+    </div>
   </main>
 
-  <!-- баг: скрипт подключён до некоторых зависимостей -->
-  <script src="app.js"></script>
+  <script src="script.js" type="module"></script>
 </body>
 </html>
