@@ -1,5 +1,5 @@
 
-const API_URL = "https://api.unsplash.com/photos/random?client_id=3xXcMhYwfZw0UEOEDA_lQ2W4lS0wW9jcqro3t6-yRcI&count=10&query=nature";
+const API_URL = "https://api.unsplash.com/photos/random?client_id=3xXcMhYwfZw0UEOEDA_lQ2W4lS0wW9jcqro3t6-yRcI&count=10&query=nature"; //
 
 const FALLBACK_URLS = Array(10).fill().map((_, i) => 
   `https://source.unsplash.com/random/1600x900/?${i % 2 === 0 ? 'landscape' : 'city'}`
@@ -16,8 +16,8 @@ async function loadImages() {
     const data = await res.json();
 
     data.forEach(photo => addSlide(photo.urls.regular));
-  } catch (err) {
-    console.log("API не работает, используем fallback");
+  } catch (err) { //
+    console.log("API not worked - to use fallback");
 
     FALLBACK_URLS.forEach(url => addSlide(url));
   }
@@ -59,7 +59,6 @@ function goToSlide(n) {
   updateCarousel();
 }
 
-// ==== To-Do с двумя новыми багами ====
 const todoInput = document.getElementById('todoInput');
 const addBtn = document.getElementById('addBtn');
 const todoList = document.getElementById('todoList');
@@ -69,28 +68,32 @@ todoInput.addEventListener('keypress', e => e.key === 'Enter' && addTodo());
 
 function addTodo() {
   const text = todoInput.value.trim();
-
-  // БАГ JS №3: Добавление пустой задачи ломает весь код (null в innerHTML)
-  if (text === '') {
-    // Нет return → создаётся задача с пустым текстом, но потом всё равно добавляется
-  }
+  if (!text) return;                      
 
   const li = document.createElement('li');
-  li.innerHTML = `
-    <span onclick="this.parentNode.classList.toggle('done')">${text || 'Пустая задача'}</span>
-    <button class="delete-btn" onclick="deleteTodo(this)">×</button>
-  `;
 
+  const span = document.createElement('span');
+  span.textContent = text;
+  span.onclick = () => li.classList.toggle('done');
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'delete-btn';
+  deleteBtn.textContent = '×';
+  deleteBtn.onclick = () => {
+    li.remove();
+
+  };
+
+  li.appendChild(span);
+  li.appendChild(deleteBtn);
   todoList.appendChild(li);
   todoInput.value = '';
 }
 
 function deleteTodo(btn) {
-  // 
-  const li = btn.parentElement; 
+  const li = parentElement; 
   li.remove();
   
-  // win check
   if (todoList.children.length === 0 && slidesContainer.children.length > 0) {
     setTimeout(() => {
       document.getElementById('congrats').classList.add('show');
@@ -98,7 +101,6 @@ function deleteTodo(btn) {
   }
 }
 
-// Инициализация
 loadImages().then(() => {
   if (slidesContainer.children.length > 0) {
     updateCarousel();
